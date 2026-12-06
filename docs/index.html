@@ -30,6 +30,8 @@
     padding:6px 12px; border-radius:999px; font-weight:600;
   }
   .nav-links .free:hover{text-decoration:none; background:rgba(99,199,77,.16); border-color:var(--accent)}
+  .lang-btn{background:transparent; color:var(--accent); border:1px solid rgba(99,199,77,.4); padding:6px 13px; border-radius:8px; font-size:14px; cursor:pointer; font-family:var(--font); font-weight:500}
+  .lang-btn:hover{border-color:var(--accent); background:rgba(99,199,77,.08)}
   .burger{display:none; background:none; border:0; cursor:pointer; padding:6px; -webkit-tap-highlight-color:transparent}
   .burger span{display:block; width:22px; height:2px; background:var(--text); margin:5px 0; border-radius:2px; transition:transform .18s ease, opacity .18s ease}
   .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -109,12 +111,13 @@
   <div class="wrap nav-inner">
     <div class="logo"><span class="dot">P</span> N2N LAN Pro</div>
     <div class="nav-links" id="navLinks">
-      <a href="#features">能力</a>
-      <a href="#download">下载</a>
-      <a href="#cli">命令行</a>
-      <a href="#limits">限制</a>
-      <a class="free" href="https://zgs7157.github.io/n2n-lan/">免费版 ↗</a>
-      <a class="gh" href="https://github.com/zgs7157/n2n-lan-pro" target="_blank" rel="noopener">GitHub</a>
+      <a href="#features" data-i18n="nav-features">能力</a>
+      <a href="#download" data-i18n="nav-download">下载</a>
+      <a href="#cli" data-i18n="nav-cli">命令行</a>
+      <a href="#limits" data-i18n="nav-limits">限制</a>
+      <a class="free" href="https://zgs7157.github.io/n2n-lan/" data-i18n="nav-free">免费版 ↗</a>
+      <a class="gh" href="https://github.com/zgs7157/n2n-lan-pro" target="_blank" rel="noopener" data-i18n="nav-gh">GitHub</a>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">English</button>
     </div>
     <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -122,17 +125,17 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="badge">专业版 · 房间码与免费版互通</div>
+    <div class="badge" data-i18n="hero-badge">专业版 · 房间码与免费版互通</div>
     <h1>N2N LAN <span class="pro">PRO</span></h1>
-    <p class="sub">一个房间码，把远方的两台电脑变成同一个局域网。在免费版之上，补上网络诊断、连接审计、房间库与高级参数——给要看清链路的网络排障与安全测试用。</p>
+    <p class="sub" data-i18n="hero-sub">一个房间码，把远方的两台电脑变成同一个局域网。在免费版之上，补上网络诊断、连接审计、房间库与高级参数——给要看清链路的网络排障与安全测试用。</p>
     <div class="cta">
-      <a class="btn primary" href="#download">下载 Pro 版</a>
-      <a class="btn ghost" href="https://zgs7157.github.io/n2n-lan/">免费版官网</a>
+      <a class="btn primary" href="#download" data-i18n="cta-dl">下载 Pro 版</a>
+      <a class="btn ghost" href="https://zgs7157.github.io/n2n-lan/" data-i18n="cta-free">免费版官网</a>
     </div>
 
     <div class="shot">
       <img src="images/pro-main.png" alt="N2N LAN Pro 主界面">
-      <div class="cap">主界面：沿用免费版布局，工具条新增 网络诊断 / 连接审计 / 房间库 / 高级参数</div>
+      <div class="cap" data-i18n="shot1-cap">主界面：沿用免费版布局，工具条新增 网络诊断 / 连接审计 / 房间库 / 高级参数</div>
     </div>
   </div>
 </header>
@@ -140,31 +143,31 @@
 <section id="features">
   <div class="wrap">
     <div class="sec-head">
-      <h2>四块专为排障准备的能力</h2>
-      <p>免费版负责「连上」；Pro 版负责「连上之后看得见」。</p>
+      <h2 data-i18n="feat-title">四块专为排障准备的能力</h2>
+      <p data-i18n="feat-sub">免费版负责「连上」；Pro 版负责「连上之后看得见」。</p>
     </div>
     <div class="cards">
       <div class="card pro">
-        <h3>网络诊断</h3>
-        <p>本机摘要（公网 v4/v6、网关、DNS、虚拟网卡）、整段子网存活扫描（并发 ping + ARP 取 MAC）、端口探测 open/closed/filtered、延迟丢包抖动、MTU 二分探测、路由表与 DNS 反查。</p>
+        <h3 data-i18n="f1-t">网络诊断</h3>
+        <p data-i18n="f1-p">本机摘要（公网 v4/v6、网关、DNS、虚拟网卡）、整段子网存活扫描（并发 ping + ARP 取 MAC）、端口探测 open/closed/filtered、延迟丢包抖动、MTU 二分探测、路由表与 DNS 反查。</p>
       </div>
       <div class="card pro">
-        <h3>连接审计</h3>
-        <p>进房 / 退房 / 切网 / 失败原因自动写入 JSONL，面板倒序查看，一键导出 Markdown 报告与 JSON 原始记录，方便留档或贴给同事。</p>
+        <h3 data-i18n="f2-t">连接审计</h3>
+        <p data-i18n="f2-p">进房 / 退房 / 切网 / 失败原因自动写入 JSONL，面板倒序查看，一键导出 Markdown 报告与 JSON 原始记录，方便留档或贴给同事。</p>
       </div>
       <div class="card pro">
-        <h3>房间库</h3>
-        <p>常去房间存成档案（名称 / 房间码 / 身份 / 服务器 / 备注），一键进入或切换，不用每次重新粘贴邀请码。</p>
+        <h3 data-i18n="f3-t">房间库</h3>
+        <p data-i18n="f3-p">常去房间存成档案（名称 / 房间码 / 身份 / 服务器 / 备注），一键进入或切换，不用每次重新粘贴邀请码。</p>
       </div>
       <div class="card pro">
-        <h3>高级参数 + 命令行</h3>
-        <p>自定义 supernode、强制 IPv6 或同局域网转发、精细 MTU、可选头部加密、报文转发与 PMTU 发现；另有完全无界面的 CLI，可直接进脚本。</p>
+        <h3 data-i18n="f4-t">高级参数 + 命令行</h3>
+        <p data-i18n="f4-p">自定义 supernode、强制 IPv6 或同局域网转发、精细 MTU、可选头部加密、报文转发与 PMTU 发现；另有完全无界面的 CLI，可直接进脚本。</p>
       </div>
     </div>
 
     <div class="shot">
       <img src="images/pro-diagnose.png" alt="Pro 网络诊断面板实测">
-      <div class="cap">诊断面板实测：本机摘要、Ping 统计（10/10 通，0% 丢包）、端口探测（路由器 80 open 14 ms）</div>
+      <div class="cap" data-i18n="shot2-cap">诊断面板实测：本机摘要、Ping 统计（10/10 通，0% 丢包）、端口探测（路由器 80 open 14 ms）</div>
     </div>
   </div>
 </section>
@@ -172,31 +175,31 @@
 <section id="download" style="background:var(--surface); border-block:1px solid var(--border)">
   <div class="wrap">
     <div class="sec-head">
-      <h2>下载</h2>
-      <p>本站可直接下载，也可以把直链交给 IDM / 迅雷 / aria2。Pro 与免费版可以并存在同一台机器上。</p>
+      <h2 data-i18n="dl-title">下载</h2>
+      <p data-i18n="dl-sub">本站可直接下载，也可以把直链交给 IDM / 迅雷 / aria2。Pro 与免费版可以并存在同一台机器上。</p>
     </div>
-    <div class="note" style="margin-top:0; margin-bottom:24px">只想先连上、不需要诊断与审计？<a href="https://zgs7157.github.io/n2n-lan/">去免费版官网 ↗</a> —— 房间码与 Pro 完全互通，两版可以进同一个房间、也可以同时装在电脑上。</div>
+    <div class="note" style="margin-top:0; margin-bottom:24px"><span data-i18n="dl-note-pre">只想先连上、不需要诊断与审计？</span> <a href="https://zgs7157.github.io/n2n-lan/" data-i18n="dl-note-link">去免费版官网 ↗</a> <span data-i18n="dl-note-post">—— 房间码与 Pro 完全互通，两版可以进同一个房间、也可以同时装在电脑上。</span></div>
     <div class="dl">
       <div class="box pro">
-        <h3>Windows 安装程序（推荐）</h3>
+        <h3 data-i18n="dl1-t">Windows 安装程序（推荐）</h3>
         <div class="meta">n2n-lan-pro-setup-1.0.3.exe · 44 MB · Windows 10/11 64 位</div>
-        <p>独立 AppId，与免费版并存互不影响；自带卸载程序与带图标的桌面快捷方式。v1.0.1 起换成独立图标：主体红色渐变，方块与圆环比例、外边距和免费版一致，右下角深酒红 PRO 角标，没有外层白框。桌面上与免费版蓝色图标一眼分开。<br><b>v1.0.2 新增「附近房间」</b>：同一局域网里有人开房（免费版或 Pro 都算）时，工具条会自动显示房间数量，点开列表能看到房间码、房主 IP、人数、可用服务器，双击直接加入，不用再抄邀请码；同时继承免费版的房间成员面板（人数 / 虚拟 IP / 房主）与启动孤儿进程清理。v1.0.3 第一次启动会弹一次「去 GitHub 点个 Star」的提示，点「以后再说」就不再打扰。</p>
+        <p id="dl1p"></p>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.3/n2n-lan-pro-setup-1.0.3.exe" download>直接下载</a>
-          <button class="btn ghost" type="button" id="copyDl">复制直链</button>
+          <a class="btn primary" href="https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.3/n2n-lan-pro-setup-1.0.3.exe" download data-i18n="dl1-btn">直接下载</a>
+          <button class="btn ghost" type="button" id="copyDl" data-i18n="dl1-copy">复制直链</button>
         </div>
         <div class="link" id="dlUrl">https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.3/n2n-lan-pro-setup-1.0.3.exe</div>
-        <p class="tip">直链可直接粘贴进 IDM / 迅雷 / Motrix；命令行满速下载：</p>
+        <p class="tip" data-i18n="dl1-tip1">直链可直接粘贴进 IDM / 迅雷 / Motrix；命令行满速下载：</p>
         <p class="tip"><code>aria2c -x 16 -s 16 https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.3/n2n-lan-pro-setup-1.0.3.exe</code></p>
-        <p class="tip">校验 sha256：<code style="font-size:11px">45abe83db106129ae126d90e4a463ac5eab6b83f65732044d82621069f6393d6</code></p>
-        <p class="tip">绿色版（免安装）：<a href="https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.3/n2n-lan-pro.zip" download>n2n-lan-pro.zip（44 MB）</a></p>
+        <p class="tip"><span data-i18n="dl1-tip-sha">校验 sha256：</span><code style="font-size:11px">45abe83db106129ae126d90e4a463ac5eab6b83f65732044d82621069f6393d6</code></p>
+        <p class="tip"><span data-i18n="dl1-green">绿色版（免安装）：</span><a href="https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.3/n2n-lan-pro.zip" download>n2n-lan-pro.zip（44 MB）</a></p>
       </div>
       <div class="box">
-        <h3>源码 / 构建</h3>
+        <h3 data-i18n="dl2-t">源码 / 构建</h3>
         <div class="meta">github.com/zgs7157/n2n-lan-pro</div>
-        <p>Pro 的界面与诊断引擎全部是 Python 标准库实现（<code>client/n2n_pro_manager.py</code>、<code>client/n2n_pro_core.py</code>），打包脚本 <code>tools/build_pro.ps1</code>，安装脚本 <code>setup_pro.iss</code>。房间码派生与协议直接复用免费版，保证两版互通。</p>
+        <p id="dl2p"></p>
         <div class="actions">
-          <a class="btn ghost" href="https://github.com/zgs7157/n2n-lan-pro" target="_blank" rel="noopener">打开仓库</a>
+          <a class="btn ghost" href="https://github.com/zgs7157/n2n-lan-pro" target="_blank" rel="noopener" data-i18n="dl2-btn">打开仓库</a>
         </div>
         <p class="tip">房间码互通示例：<code>J7N3-WD8Y</code> → community <code>room-j7n3-wd8y</code>、网段 <code>10.240.0</code>、密钥 <code>d3ee528c5ac6b776</code>，与免费版逐字一致。</p>
       </div>
@@ -207,8 +210,8 @@
 <section id="cli">
   <div class="wrap">
     <div class="sec-head">
-      <h2>无界面命令行</h2>
-      <p>给脚本和自动化用：七个子命令，加 <code>--json</code> 出结构化结果。</p>
+      <h2 data-i18n="cli-title">无界面命令行</h2>
+      <p id="clisub"></p>
     </div>
 <pre>python n2n_pro_manager.py --cli doctor
 python n2n_pro_manager.py --cli scan 192.168.1.0/24
@@ -218,13 +221,13 @@ python n2n_pro_manager.py --cli mtu 192.168.1.1
 python n2n_pro_manager.py --cli route
 python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
     <table>
-      <tr><th>命令</th><th>作用</th></tr>
-      <tr><td><code>doctor</code></td><td>本机网络摘要：主机名、本机/公网 IP、网关、DNS、虚拟网卡</td></tr>
-      <tr><td><code>scan</code></td><td>整段子网存活扫描，输出 RTT 与 MAC</td></tr>
-      <tr><td><code>ports</code></td><td>端口三态探测，支持区间写法</td></tr>
-      <tr><td><code>ping</code></td><td>延迟统计：丢包率、min/avg/max、抖动</td></tr>
-      <tr><td><code>mtu</code></td><td>最大不分片载荷与链路 MTU</td></tr>
-      <tr><td><code>route</code> / <code>dns</code></td><td>路由表 / DNS 反查</td></tr>
+      <tr><th data-i18n="cli-th-cmd">命令</th><th data-i18n="cli-th-what">作用</th></tr>
+      <tr><td><code>doctor</code></td><td data-i18n="c1">本机网络摘要：主机名、本机/公网 IP、网关、DNS、虚拟网卡</td></tr>
+      <tr><td><code>scan</code></td><td data-i18n="c2">整段子网存活扫描，输出 RTT 与 MAC</td></tr>
+      <tr><td><code>ports</code></td><td data-i18n="c3">端口三态探测，支持区间写法</td></tr>
+      <tr><td><code>ping</code></td><td data-i18n="c4">延迟统计：丢包率、min/avg/max、抖动</td></tr>
+      <tr><td><code>mtu</code></td><td data-i18n="c5">最大不分片载荷与链路 MTU</td></tr>
+      <tr><td><code>route</code> / <code>dns</code></td><td data-i18n="c6">路由表 / DNS 反查</td></tr>
     </table>
   </div>
 </section>
@@ -232,25 +235,25 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
 <section id="limits" style="background:var(--surface); border-block:1px solid var(--border)">
   <div class="wrap">
     <div class="sec-head">
-      <h2>已知限制（实测确认）</h2>
-      <p>写在前面，省得你踩坑。</p>
+      <h2 data-i18n="lim-title">已知限制（实测确认）</h2>
+      <p data-i18n="lim-sub">写在前面，省得你踩坑。</p>
     </div>
     <div class="cards">
       <div class="card">
-        <h3>同一时刻只能一个房间在线</h3>
-        <p>Windows 只有一张 TAP 网卡（<code>TAP-Windows Adapter V9</code>），n2n 无法靠设备名区分多实例。所以「房间库」是档案 + 一键切换，切换约 2–5 秒重连，不是真并发。</p>
+        <h3 data-i18n="l1-t">同一时刻只能一个房间在线</h3>
+        <p id="l1p"></p>
       </div>
       <div class="card">
-        <h3>头部加密会断开与免费版的互通</h3>
-        <p><code>-H</code> / <code>-A</code> 改变报文头部，免费版不认。默认关闭，只有在「不需要和免费版互通」时才建议打开。</p>
+        <h3 data-i18n="l2-t">头部加密会断开与免费版的互通</h3>
+        <p id="l2p"></p>
       </div>
       <div class="card">
-        <h3>Pro 不跟随免费版的版本号</h3>
-        <p>Pro 的自动更新检查已关闭，避免把免费版的新版本误判为 Pro 升级；升级请到本页或 Releases 手动下载。</p>
+        <h3 data-i18n="l3-t">Pro 不跟随免费版的版本号</h3>
+        <p data-i18n="l3-p">Pro 的自动更新检查已关闭，避免把免费版的新版本误判为 Pro 升级；升级请到本页或 Releases 手动下载。</p>
       </div>
       <div class="card">
-        <h3>诊断能力有边界</h3>
-        <p>端口探测走 TCP connect，UDP 服务探不到；扫描速度受并发与超时限制，跨网段扫描会被边界设备拦掉大半——这是网络本身，不是客户端。</p>
+        <h3 data-i18n="l4-t">诊断能力有边界</h3>
+        <p data-i18n="l4-p">端口探测走 TCP connect，UDP 服务探不到；扫描速度受并发与超时限制，跨网段扫描会被边界设备拦掉大半——这是网络本身，不是客户端。</p>
       </div>
     </div>
   </div>
@@ -258,11 +261,11 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
 
 <footer>
   <div class="wrap foot">
-    <div>MIT License · 基于 n2n（GPLv3）与 OpenVPN TAP 驱动（GPLv2）</div>
+    <div data-i18n="foot-license">MIT License · 基于 n2n（GPLv3）与 OpenVPN TAP 驱动（GPLv2）</div>
     <div>
-      <a href="https://github.com/zgs7157/n2n-lan-pro" target="_blank" rel="noopener">GitHub</a>
-      &nbsp;·&nbsp; <a href="https://github.com/zgs7157/n2n-lan-pro/blob/main/README.md" target="_blank" rel="noopener">文档</a>
-      &nbsp;·&nbsp; <a href="https://zgs7157.github.io/n2n-lan/">免费版官网</a>
+      <a href="https://github.com/zgs7157/n2n-lan-pro" target="_blank" rel="noopener" data-i18n="foot-gh">GitHub</a>
+      &nbsp;·&nbsp; <a href="https://github.com/zgs7157/n2n-lan-pro/blob/main/README.md" target="_blank" rel="noopener" data-i18n="foot-doc">文档</a>
+      &nbsp;·&nbsp; <a href="https://zgs7157.github.io/n2n-lan/" data-i18n="foot-free">免费版官网</a>
     </div>
   </div>
 </footer>
@@ -293,13 +296,131 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
     });
   }
 
+  // ===== 中英文双语 =====
+  var current = 'zh';
+  try { current = localStorage.getItem('n2n-pro-lang') || 'zh'; } catch(e){}
+
+  var I18N = {
+    zh: {
+      "doc-title":"N2N LAN Pro — 虚拟局域网专业版",
+      "nav-features":"能力","nav-download":"下载","nav-cli":"命令行","nav-limits":"限制","nav-free":"免费版 ↗","nav-gh":"GitHub",
+      "hero-badge":"专业版 · 房间码与免费版互通",
+      "hero-sub":"一个房间码，把远方的两台电脑变成同一个局域网。在免费版之上，补上网络诊断、连接审计、房间库与高级参数——给要看清链路的网络排障与安全测试用。",
+      "cta-dl":"下载 Pro 版","cta-free":"免费版官网",
+      "shot1-cap":"主界面：沿用免费版布局，工具条新增 网络诊断 / 连接审计 / 房间库 / 高级参数",
+      "feat-title":"四块专为排障准备的能力",
+      "feat-sub":"免费版负责「连上」；Pro 版负责「连上之后看得见」。",
+      "f1-t":"网络诊断","f1-p":"本机摘要（公网 v4/v6、网关、DNS、虚拟网卡）、整段子网存活扫描（并发 ping + ARP 取 MAC）、端口探测 open/closed/filtered、延迟丢包抖动、MTU 二分探测、路由表与 DNS 反查。",
+      "f2-t":"连接审计","f2-p":"进房 / 退房 / 切网 / 失败原因自动写入 JSONL，面板倒序查看，一键导出 Markdown 报告与 JSON 原始记录，方便留档或贴给同事。",
+      "f3-t":"房间库","f3-p":"常去房间存成档案（名称 / 房间码 / 身份 / 服务器 / 备注），一键进入或切换，不用每次重新粘贴邀请码。",
+      "f4-t":"高级参数 + 命令行","f4-p":"自定义 supernode、强制 IPv6 或同局域网转发、精细 MTU、可选头部加密、报文转发与 PMTU 发现；另有完全无界面的 CLI，可直接进脚本。",
+      "shot2-cap":"诊断面板实测：本机摘要、Ping 统计（10/10 通，0% 丢包）、端口探测（路由器 80 open 14 ms）",
+      "dl-title":"下载",
+      "dl-sub":"本站可直接下载，也可以把直链交给 IDM / 迅雷 / aria2。Pro 与免费版可以并存在同一台机器上。",
+      "dl-note-pre":"只想先连上、不需要诊断与审计？","dl-note-link":"去免费版官网 ↗","dl-note-post":"—— 房间码与 Pro 完全互通，两版可以进同一个房间、也可以同时装在电脑上。",
+      "dl1-t":"Windows 安装程序（推荐）",
+      "dl1p":"独立 AppId，与免费版并存互不影响；自带卸载程序与带图标的桌面快捷方式。v1.0.1 起换成独立图标：主体红色渐变，方块与圆环比例、外边距和免费版一致，右下角深酒红 PRO 角标，没有外层白框。桌面上与免费版蓝色图标一眼分开。<br><b>v1.0.2 新增「附近房间」</b>：同一局域网里有人开房（免费版或 Pro 都算）时，工具条会自动显示房间数量，点开列表能看到房间码、房主 IP、人数、可用服务器，双击直接加入，不用再抄邀请码；同时继承免费版的房间成员面板（人数 / 虚拟 IP / 房主）与启动孤儿进程清理。v1.0.3 第一次启动会弹一次「去 GitHub 点个 Star」的提示，点「以后再说」就不再打扰。",
+      "dl1-btn":"直接下载","dl1-copy":"复制直链",
+      "dl1-tip1":"直链可直接粘贴进 IDM / 迅雷 / Motrix；命令行满速下载：",
+      "dl1-tip-sha":"校验 sha256：","dl1-green":"绿色版（免安装）：",
+      "dl2-t":"源码 / 构建",
+      "dl2p":"Pro 的界面与诊断引擎全部是 Python 标准库实现（<code>client/n2n_pro_manager.py</code>、<code>client/n2n_pro_core.py</code>），打包脚本 <code>tools/build_pro.ps1</code>，安装脚本 <code>setup_pro.iss</code>。房间码派生与协议直接复用免费版，保证两版互通。",
+      "dl2-btn":"打开仓库",
+      "cli-title":"无界面命令行",
+      "clisub":"给脚本和自动化用：七个子命令，加 <code>--json</code> 出结构化结果。",
+      "cli-th-cmd":"命令","cli-th-what":"作用",
+      "c1":"本机网络摘要：主机名、本机/公网 IP、网关、DNS、虚拟网卡",
+      "c2":"整段子网存活扫描，输出 RTT 与 MAC",
+      "c3":"端口三态探测，支持区间写法",
+      "c4":"延迟统计：丢包率、min/avg/max、抖动",
+      "c5":"最大不分片载荷与链路 MTU",
+      "c6":"路由表 / DNS 反查",
+      "lim-title":"已知限制（实测确认）","lim-sub":"写在前面，省得你踩坑。",
+      "l1-t":"同一时刻只能一个房间在线",
+      "l1p":"Windows 只有一张 TAP 网卡（<code>TAP-Windows Adapter V9</code>），n2n 无法靠设备名区分多实例。所以「房间库」是档案 + 一键切换，切换约 2–5 秒重连，不是真并发。",
+      "l2-t":"头部加密会断开与免费版的互通",
+      "l2p":"<code>-H</code> / <code>-A</code> 改变报文头部，免费版不认。默认关闭，只有在「不需要和免费版互通」时才建议打开。",
+      "l3-t":"Pro 不跟随免费版的版本号","l3-p":"Pro 的自动更新检查已关闭，避免把免费版的新版本误判为 Pro 升级；升级请到本页或 Releases 手动下载。",
+      "l4-t":"诊断能力有边界","l4-p":"端口探测走 TCP connect，UDP 服务探不到；扫描速度受并发与超时限制，跨网段扫描会被边界设备拦掉大半——这是网络本身，不是客户端。",
+      "foot-license":"MIT License · 基于 n2n（GPLv3）与 OpenVPN TAP 驱动（GPLv2）","foot-gh":"GitHub","foot-doc":"文档","foot-free":"免费版官网"
+    },
+    en: {
+      "doc-title":"N2N LAN Pro — Professional Virtual LAN Client",
+      "nav-features":"Features","nav-download":"Download","nav-cli":"CLI","nav-limits":"Limits","nav-free":"Free ↗","nav-gh":"GitHub",
+      "hero-badge":"Pro · room codes interoperable with the free edition",
+      "hero-sub":"One room code turns two distant computers into the same LAN. On top of the free edition it adds network diagnosis, connection audit, a room library and advanced options — for troubleshooting and security testing where you need to see the whole link.",
+      "cta-dl":"Download Pro","cta-free":"Free edition site",
+      "shot1-cap":"Main window: same layout as the free edition; the toolbar adds network diagnosis, connection audit, room library and advanced options.",
+      "feat-title":"Four tools built for troubleshooting",
+      "feat-sub":"The free edition gets you connected; Pro makes what happens after visible.",
+      "f1-t":"Network diagnosis","f1-p":"Local summary (public v4/v6, gateway, DNS, virtual adapter), whole-subnet liveness scan (concurrent ping + ARP MAC), port open/closed/filtered detection, latency/loss/jitter, MTU binary search, routing table and DNS reverse lookup.",
+      "f2-t":"Connection audit","f2-p":"Join / leave / network switch / failure reasons are logged to JSONL automatically, viewable in reverse order in the panel; export a Markdown report and raw JSON records in one click, for archiving or sharing with colleagues.",
+      "f3-t":"Room library","f3-p":"Save frequent rooms as profiles (name / room code / identity / server / note), join or switch in one click — no need to paste the invite code every time.",
+      "f4-t":"Advanced options & CLI","f4-p":"Custom supernode, force IPv6 or same-LAN relay, fine-grained MTU, optional header encryption, packet forwarding and PMTU discovery; plus a fully headless CLI you can call straight from scripts.",
+      "shot2-cap":"Diagnosis panel in use: local summary, ping statistics (10/10 reachable, 0% loss), port probe (router port 80 open, 14 ms).",
+      "dl-title":"Download",
+      "dl-sub":"Download directly here, or hand the direct link to IDM / Thunder / aria2. Pro and the free edition can coexist on the same machine.",
+      "dl-note-pre":"Just want to connect, without diagnosis and audit?","dl-note-link":"Free edition site ↗","dl-note-post":" — room codes are fully compatible with Pro; both editions can join the same room and be installed side by side.",
+      "dl1-t":"Windows installer (recommended)",
+      "dl1p":"Independent AppId, coexists with the free edition without conflict; bundled uninstaller and iconized desktop shortcut. Since v1.0.1 it uses a standalone icon: red gradient body, same square/ring proportions and margins as the free edition, a dark wine-red PRO badge at the bottom-right, no outer white frame — easy to tell apart from the free edition's blue icon on the desktop.<br><b>v1.0.2 adds nearby-room discovery</b>: when someone opens a room on the same LAN (free edition or Pro), the toolbar shows the room count automatically; the list shows room code, host IP, member count and available servers, and double-click joins directly without copying the invite code. It also inherits the free edition's member panel (member count / virtual IP / host) and startup orphan-process cleanup. v1.0.3 shows a one-time “star us on GitHub” prompt on first launch; choosing “Remind me later” dismisses it for good.",
+      "dl1-btn":"Download","dl1-copy":"Copy link",
+      "dl1-tip1":"Paste the direct link into IDM / Thunder / Motrix; command-line full-speed download:",
+      "dl1-tip-sha":"Verify sha256:","dl1-green":"Portable (no install):",
+      "dl2-t":"Source & build",
+      "dl2p":"The Pro UI and diagnosis engine are implemented entirely with the Python standard library (<code>client/n2n_pro_manager.py</code>, <code>client/n2n_pro_core.py</code>); packaging script <code>tools/build_pro.ps1</code>, installer script <code>setup_pro.iss</code>. Room-code derivation and protocol are reused from the free edition to keep the two interoperable.",
+      "dl2-btn":"Open repo",
+      "cli-title":"Headless CLI",
+      "clisub":"For scripts and automation: seven subcommands, add <code>--json</code> for structured output.",
+      "cli-th-cmd":"Command","cli-th-what":"Purpose",
+      "c1":"Local network summary: hostname, local/public IP, gateway, DNS, virtual adapter",
+      "c2":"Whole-subnet liveness scan with RTT and MAC",
+      "c3":"Three-state port probe, supports ranges",
+      "c4":"Latency stats: loss rate, min/avg/max, jitter",
+      "c5":"Largest unfragmented payload and link MTU",
+      "c6":"Routing table / DNS reverse lookup",
+      "lim-title":"Known limits (verified)","lim-sub":"Listed up front so you don't hit them later.",
+      "l1-t":"Only one room online at a time",
+      "l1p":"Windows has a single TAP adapter (<code>TAP-Windows Adapter V9</code>); n2n cannot tell multiple instances apart by device name. The room library is therefore profiles plus one-click switching; reconnection takes about 2–5 seconds, not true concurrency.",
+      "l2-t":"Header encryption breaks interoperability with the free edition",
+      "l2p":"<code>-H</code> / <code>-A</code> change packet headers, which the free edition does not recognize. Off by default; enable only when you do not need interoperability with the free edition.",
+      "l3-t":"Pro does not track the free edition's version number","l3-p":"Pro's auto-update check is disabled, so a new free-edition release is not mistaken for a Pro upgrade; upgrade manually from this page or Releases.",
+      "l4-t":"Diagnosis has its limits","l4-p":"Port probing uses TCP connect; UDP services cannot be probed. Scan speed is limited by concurrency and timeouts, and cross-subnet scans are mostly dropped by boundary devices — that is the network itself, not the client.",
+      "foot-license":"MIT License · built on n2n (GPLv3) & OpenVPN TAP driver (GPLv2)","foot-gh":"GitHub","foot-doc":"Docs","foot-free":"Free edition site"
+    }
+  };
+
+  var langBtn = document.getElementById('langBtn');
+  var HTML_KEYS = ['dl1p','dl2p','l1p','l2p','clisub'];
+
+  function apply(lang){
+    current = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    var dict = I18N[lang] || I18N.zh;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+    HTML_KEYS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && dict[id] !== undefined) el.innerHTML = dict[id];
+    });
+    document.title = dict['doc-title'];
+    if (langBtn) langBtn.textContent = lang === 'zh' ? 'English' : '中文';
+    try { localStorage.setItem('n2n-pro-lang', lang); } catch(e){}
+  }
+  if (langBtn) {
+    langBtn.addEventListener('click', function(){ apply(current === 'zh' ? 'en' : 'zh'); });
+  }
+  apply(current);
+
   var btn = document.getElementById('copyDl');
   var url = 'https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.3/n2n-lan-pro-setup-1.0.3.exe';
   if (!btn) return;
   btn.addEventListener('click', function(){
     function done(ok){
-      btn.textContent = ok ? '已复制 ✓' : '复制失败，请手动选中';
-      setTimeout(function(){ btn.textContent = '复制直链'; }, 2000);
+      var zh = current === 'zh';
+      btn.textContent = ok ? (zh ? '已复制 ✓' : 'Copied ✓') : (zh ? '复制失败，请手动选中' : 'Copy failed — select manually');
+      setTimeout(function(){ btn.textContent = I18N[current]['dl1-copy'] || '复制直链'; }, 2000);
     }
     function fallback(){
       var ta = document.createElement('textarea');
