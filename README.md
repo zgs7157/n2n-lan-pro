@@ -1,6 +1,6 @@
 # N2N LAN Pro
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)](LICENSE) [![Release](https://img.shields.io/badge/release-1.0.3-E4655F.svg)](https://github.com/zgs7157/n2n-lan-pro/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)](LICENSE) [![Release](https://img.shields.io/badge/release-1.0.4-E4655F.svg)](https://github.com/zgs7157/n2n-lan-pro/releases/latest)
 
 > 专业版虚拟局域网客户端：在免费版「一个房间码就能异地组网」的基础上，补上**网络诊断、连接审计、房间库、高级参数**四块能力。
 > 界面沿用免费版布局，独立安装包，**房间码与免费版完全互通**——两版可以互进对方的房间。
@@ -14,14 +14,14 @@
 
 | 方式 | 文件 | 说明 |
 |---|---|---|
-| 安装包（推荐） | `n2n-lan-pro-setup-1.0.3.exe` | 44 MB，独立 AppId，可与免费版并存，自带卸载程序与带图标的桌面快捷方式 |
+| 安装包（推荐） | `n2n-lan-pro-setup-1.0.4.exe` | 44 MB，独立 AppId，可与免费版并存，自带卸载程序与带图标的桌面快捷方式 |
 | 绿色版 | `n2n-lan-pro.zip` | 43 MB，解压双击 `start_pro.bat` |
 | 官网直下 | <https://zgs7157.github.io/n2n-lan-pro/#download> | 站内直下 + 直链 + aria2 命令 |
 
 安装包 sha256：
 
 ```
-2d3ffdcd46e176e39c89de28af98169cb1bfe479efc335fa557b9765d0a516d1
+76e2cf4daad2cd62d80bfe3d694a1b5e79e374f98473ac7565b507cd47a35947
 ```
 
 ---
@@ -120,7 +120,7 @@ Windows 打包版等价于：`n2n_pro_manager.exe --cli doctor`。
 pwsh -NoProfile -File tools\build_pro.ps1
 ```
 
-产物：`build_tmp\dist_pro\n2n_pro_manager.exe`、`client_pro\`（绿色版目录）、`n2n-lan-pro.zip`、`dist_installer_pro\n2n-lan-pro-setup-1.0.1.exe`。
+产物：`build_tmp\dist_pro\n2n_pro_manager.exe`、`client_pro\`（绿色版目录）、`n2n-lan-pro.zip`、`dist_installer_pro\n2n-lan-pro-setup-1.0.4.exe`。
 
 直接跑源码：
 

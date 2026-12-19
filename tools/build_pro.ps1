@@ -1,12 +1,12 @@
 # N2N LAN Pro 打包脚本（Windows）
 # 用法：pwsh -NoProfile -File tools\build_pro.ps1
-# 产物：client_pro（绿色版目录）、n2n-lan-pro.zip、dist_installer_pro\n2n-lan-pro-setup-1.0.3.exe
+# 产物：client_pro（绿色版目录）、n2n-lan-pro.zip、dist_installer_pro\n2n-lan-pro-setup-1.0.4.exe
 
 $ErrorActionPreference = "Stop"
 $root = "D:\N2N\n2n-lan-pro"
 $py = "C:\Python314\python.exe"
 $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-$proName = "n2n-lan-pro-setup-1.0.3.exe"
+$proName = "n2n-lan-pro-setup-1.0.4.exe"
 Set-Location $root
 
 $tmp = Join-Path $root "build_tmp\pro"
@@ -58,7 +58,7 @@ Set-Content -LiteralPath (Join-Path $clientPro "start_pro.bat") -Value $bat -Enc
 Write-Host "  start_pro.bat ok"
 
 $readme = @'
-N2N LAN Pro 1.0.1（专业版）使用说明
+N2N LAN Pro 1.0.4（专业版）使用说明
 ========================================
 
 启动：双击 n2n_pro_manager.exe（或 start_pro.bat）
