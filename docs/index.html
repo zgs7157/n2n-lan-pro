@@ -189,18 +189,18 @@
     <div class="dl">
       <div class="box pro">
         <h3 data-i18n="dl1-t">Windows 安装程序（推荐）</h3>
-        <div class="meta">n2n-lan-pro-setup-1.0.5.exe · 46 MB · Windows 10/11 64 位</div>
+        <div class="meta">n2n-lan-pro-setup-1.0.6.exe · 46 MB · Windows 10/11 64 位</div>
         <p id="dl1p"></p>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.5/n2n-lan-pro-setup-1.0.5.exe" download data-i18n="dl1-btn">直接下载</a>
+          <a class="btn primary" href="https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.6/n2n-lan-pro-setup-1.0.6.exe" download data-i18n="dl1-btn">直接下载</a>
           <button class="btn ghost" type="button" id="copyDl" data-i18n="dl1-copy">复制直链</button>
         </div>
-        <div class="link" id="dlUrl">https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.5/n2n-lan-pro-setup-1.0.5.exe</div>
+        <div class="link" id="dlUrl">https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.6/n2n-lan-pro-setup-1.0.6.exe</div>
         <p class="tip" data-i18n="dl1-tip1">直链可直接粘贴进 IDM / 迅雷 / Motrix；命令行满速下载：</p>
-        <p class="tip"><code>aria2c -x 16 -s 16 https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.5/n2n-lan-pro-setup-1.0.5.exe</code></p>
-        <p class="tip"><span data-i18n="dl1-tip-sha">校验 sha256：</span><code style="font-size:11px">e5956f459d28b5c544205311c5043d85cc5310833e0c1e328d4374207d5577e0</code></p>
-        <p class="tip"><span data-i18n="dl1-green">绿色版（免安装）：</span><a href="https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.5/n2n-lan-pro.zip" download>n2n-lan-pro.zip（44 MB）</a></p>
-      <p class="tip" data-i18n="v6note">v1.0.5 起引擎底层改为 IPv6/IPv4 双栈：超级节点与客户端都能走 IPv6，域名或 IP 有 IPv6 时优先走 v6、不通自动回退 IPv4；填 IPv6 超级节点时直接连接，不再经本机 UDP 转发器绕一跳，房间网段仍是 10.x.0.0/24，与旧版客户端互通。</p>
+        <p class="tip"><code>aria2c -x 16 -s 16 https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.6/n2n-lan-pro-setup-1.0.6.exe</code></p>
+        <p class="tip"><span data-i18n="dl1-tip-sha">校验 sha256：</span><code style="font-size:11px">2354b9970c94ac6c2d63d1ec9f62bc1eae3f44da05c7bb201a5dfcc812a7abc5</code></p>
+        <p class="tip"><span data-i18n="dl1-green">绿色版（免安装）：</span><a href="https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.6/n2n-lan-pro.zip" download>n2n-lan-pro.zip（44 MB）</a></p>
+      <p class="tip" data-i18n="v6note">v1.0.5 起引擎底层改为 IPv6/IPv4 双栈：超级节点与客户端都能走 IPv6，域名或 IP 有 IPv6 时优先走 v6、不通自动回退 IPv4；填 IPv6 超级节点时直接连接，不再经本机 UDP 转发器绕一跳，v1.0.6 修正双栈引擎的地址归一化：IPv4 超级节点注册一次成功，不再反复重试；电脑端与安卓端实测互通，房间内电脑能 ping 通安卓虚拟 IP。房间网段仍是 10.x.0.0/24，与旧版客户端互通。</p>
       </div>
       <div class="box">
         <h3 data-i18n="dl2-t">源码 / 构建</h3>
@@ -332,7 +332,7 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
       "dl1p":"独立 AppId，与免费版并存互不影响；自带卸载程序与带图标的桌面快捷方式。v1.0.1 起换成独立图标：主体红色渐变，方块与圆环比例、外边距和免费版一致，右下角深酒红 PRO 角标，没有外层白框。桌面上与免费版蓝色图标一眼分开。<br><b>v1.0.2 新增「附近房间」</b>：同一局域网里有人开房（免费版或 Pro 都算）时，工具条会自动显示房间数量，点开列表能看到房间码、房主 IP、人数、可用服务器，双击直接加入，不用再抄邀请码；同时继承免费版的房间成员面板（人数 / 虚拟 IP / 房主）与启动孤儿进程清理。v1.0.3 第一次启动会弹一次「去 GitHub 点个 Star」的提示，点「以后再说」就不再打扰。<br><b>v1.0.4 新增公共超级节点</b>：本机有可达公网 IPv4/IPv6 时可常驻作为共享 supernode；无自有服务器且打洞失败时，自动探测并切换到可用公共节点，切换后会提示公共中转的隐私与延迟风险。
       "dl1-btn":"直接下载","dl1-copy":"复制直链",
       "dl1-tip1":"直链可直接粘贴进 IDM / 迅雷 / Motrix；命令行满速下载：",
-      "v6note":"v1.0.5 起引擎底层改为 IPv6/IPv4 双栈：超级节点与客户端都能走 IPv6，域名或 IP 有 IPv6 时优先走 v6、不通自动回退 IPv4；填 IPv6 超级节点时直接连接，不再经本机 UDP 转发器绕一跳，房间网段仍是 10.x.0.0/24，与旧版客户端互通。","dl1-tip-sha":"校验 sha256：","dl1-green":"绿色版（免安装）：",
+      "v6note":"v1.0.5 起引擎底层改为 IPv6/IPv4 双栈：超级节点与客户端都能走 IPv6，域名或 IP 有 IPv6 时优先走 v6、不通自动回退 IPv4；填 IPv6 超级节点时直接连接，不再经本机 UDP 转发器绕一跳，v1.0.6 修正双栈引擎的地址归一化：IPv4 超级节点注册一次成功，不再反复重试；电脑端与安卓端实测互通，房间内电脑能 ping 通安卓虚拟 IP。房间网段仍是 10.x.0.0/24，与旧版客户端互通。","dl1-tip-sha":"校验 sha256：","dl1-green":"绿色版（免安装）：",
       "dl2-t":"源码 / 构建",
       "dl2p":"Pro 的界面与诊断引擎全部是 Python 标准库实现（<code>client/n2n_pro_manager.py</code>、<code>client/n2n_pro_core.py</code>），打包脚本 <code>tools/build_pro.ps1</code>，安装脚本 <code>setup_pro.iss</code>。房间码派生与协议直接复用免费版，保证两版互通。",
       "dl2-btn":"打开仓库",
@@ -375,7 +375,7 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
       "dl1p":"Independent AppId, coexists with the free edition without conflict; bundled uninstaller and iconized desktop shortcut. Since v1.0.1 it uses a standalone icon: red gradient body, same square/ring proportions and margins as the free edition, a dark wine-red PRO badge at the bottom-right, no outer white frame — easy to tell apart from the free edition's blue icon on the desktop.<br><b>v1.0.2 adds nearby-room discovery</b>: when someone opens a room on the same LAN (free edition or Pro), the toolbar shows the room count automatically; the list shows room code, host IP, member count and available servers, and double-click joins directly without copying the invite code. It also inherits the free edition's member panel (member count / virtual IP / host) and startup orphan-process cleanup. v1.0.3 shows a one-time “star us on GitHub” prompt on first launch; choosing “Remind me later” dismisses it for good.<br><b>v1.0.4 adds a public supernode</b>: this machine can run as a shared supernode when it has a reachable public IPv4/IPv6; with no own server and failed hole punching, the client probes and switches to an available public node, and warns about privacy and latency on the public relay. 
       "dl1-btn":"Download","dl1-copy":"Copy link",
       "dl1-tip1":"Paste the direct link into IDM / Thunder / Motrix; command-line full-speed download:",
-      "v6note":"From v1.0.5 the engine is dual-stack IPv6/IPv4: supernode and client both work over IPv6, IPv6 is preferred and falls back to IPv4 automatically; an IPv6 supernode is now dialled directly instead of going through a local UDP forwarder. The overlay stays 10.x.0.0/24 and remains compatible with older clients.","dl1-tip-sha":"Verify sha256:","dl1-green":"Portable (no install):",
+      "v6note":"From v1.0.5 the engine is dual-stack IPv6/IPv4: supernode and client both work over IPv6, IPv6 is preferred and falls back to IPv4 automatically; an IPv6 supernode is now dialled directly instead of going through a local UDP forwarder. The overlay stays 10.x.0.0/24 and remains compatible with older clients. From v1.0.6 the engine normalises peer addresses correctly, so registering to an IPv4 supernode succeeds on the first attempt; PC-to-Android connectivity in the same room is verified (PC pings the Android virtual IP). ","dl1-tip-sha":"Verify sha256:","dl1-green":"Portable (no install):",
       "dl2-t":"Source & build",
       "dl2p":"The Pro UI and diagnosis engine are implemented entirely with the Python standard library (<code>client/n2n_pro_manager.py</code>, <code>client/n2n_pro_core.py</code>); packaging script <code>tools/build_pro.ps1</code>, installer script <code>setup_pro.iss</code>. Room-code derivation and protocol are reused from the free edition to keep the two interoperable.",
       "dl2-btn":"Open repo",
@@ -424,7 +424,7 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
   apply(current);
 
   var btn = document.getElementById('copyDl');
-  var url = 'https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.5/n2n-lan-pro-setup-1.0.5.exe';
+  var url = 'https://github.com/zgs7157/n2n-lan-pro/releases/download/Pro-1.0.6/n2n-lan-pro-setup-1.0.6.exe';
   if (!btn) return;
   btn.addEventListener('click', function(){
     function done(ok){
