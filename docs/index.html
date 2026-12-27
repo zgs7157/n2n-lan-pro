@@ -30,6 +30,11 @@
     padding:6px 12px; border-radius:999px; font-weight:600;
   }
   .nav-links .free:hover{text-decoration:none; background:rgba(99,199,77,.16); border-color:var(--accent)}
+  .nav-links .and{
+    color:#5FB3F5; border:1px solid rgba(95,179,245,.45); background:rgba(95,179,245,.08);
+    padding:6px 12px; border-radius:999px; font-weight:600;
+  }
+  .nav-links .and:hover{text-decoration:none; background:rgba(95,179,245,.16); border-color:#5FB3F5}
   .lang-btn{background:transparent; color:var(--accent); border:1px solid rgba(99,199,77,.4); padding:6px 13px; border-radius:8px; font-size:14px; cursor:pointer; font-family:var(--font); font-weight:500}
   .lang-btn:hover{border-color:var(--accent); background:rgba(99,199,77,.08)}
   .burger{display:none; background:none; border:0; cursor:pointer; padding:6px; -webkit-tap-highlight-color:transparent}
@@ -116,6 +121,7 @@
       <a href="#cli" data-i18n="nav-cli">命令行</a>
       <a href="#limits" data-i18n="nav-limits">限制</a>
       <a class="free" href="https://zgs7157.github.io/n2n-lan/" data-i18n="nav-free">免费版 ↗</a>
+      <a class="and" href="https://zgs7157.github.io/n2n-lan-android/" data-i18n="nav-and">安卓版 ↗</a>
       <a class="gh" href="https://github.com/zgs7157/n2n-lan-pro" target="_blank" rel="noopener" data-i18n="nav-gh">GitHub</a>
       <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">English</button>
     </div>
@@ -266,6 +272,7 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
       <a href="https://github.com/zgs7157/n2n-lan-pro" target="_blank" rel="noopener" data-i18n="foot-gh">GitHub</a>
       &nbsp;·&nbsp; <a href="https://github.com/zgs7157/n2n-lan-pro/blob/main/README.md" target="_blank" rel="noopener" data-i18n="foot-doc">文档</a>
       &nbsp;·&nbsp; <a href="https://zgs7157.github.io/n2n-lan/" data-i18n="foot-free">免费版官网</a>
+      &nbsp;·&nbsp; <a href="https://zgs7157.github.io/n2n-lan-android/" data-i18n="foot-and">安卓版官网</a>
     </div>
   </div>
 </footer>
@@ -303,7 +310,7 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
   var I18N = {
     zh: {
       "doc-title":"N2N LAN Pro — 虚拟局域网专业版",
-      "nav-features":"能力","nav-download":"下载","nav-cli":"命令行","nav-limits":"限制","nav-free":"免费版 ↗","nav-gh":"GitHub",
+      "nav-features":"能力","nav-download":"下载","nav-cli":"命令行","nav-limits":"限制","nav-free":"免费版 ↗","nav-and":"安卓版 ↗","nav-gh":"GitHub",
       "hero-badge":"专业版 · 房间码与免费版互通",
       "hero-sub":"一个房间码，把远方的两台电脑变成同一个局域网。在免费版之上，补上网络诊断、连接审计、房间库与高级参数——给要看清链路的网络排障与安全测试用。",
       "cta-dl":"下载 Pro 版","cta-free":"免费版官网",
@@ -342,11 +349,11 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
       "l2p":"<code>-H</code> / <code>-A</code> 改变报文头部，免费版不认。默认关闭，只有在「不需要和免费版互通」时才建议打开。",
       "l3-t":"Pro 不跟随免费版的版本号","l3-p":"Pro 的自动更新检查已关闭，避免把免费版的新版本误判为 Pro 升级；升级请到本页或 Releases 手动下载。",
       "l4-t":"诊断能力有边界","l4-p":"端口探测走 TCP connect，UDP 服务探不到；扫描速度受并发与超时限制，跨网段扫描会被边界设备拦掉大半——这是网络本身，不是客户端。",
-      "foot-license":"MIT License · 基于 n2n（GPLv3）与 OpenVPN TAP 驱动（GPLv2）","foot-gh":"GitHub","foot-doc":"文档","foot-free":"免费版官网"
+      "foot-license":"MIT License · 基于 n2n（GPLv3）与 OpenVPN TAP 驱动（GPLv2）","foot-gh":"GitHub","foot-doc":"文档","foot-free":"免费版官网","foot-and":"安卓版官网"
     },
     en: {
       "doc-title":"N2N LAN Pro — Professional Virtual LAN Client",
-      "nav-features":"Features","nav-download":"Download","nav-cli":"CLI","nav-limits":"Limits","nav-free":"Free ↗","nav-gh":"GitHub",
+      "nav-features":"Features","nav-download":"Download","nav-cli":"CLI","nav-limits":"Limits","nav-free":"Free ↗","nav-and":"Android ↗","nav-gh":"GitHub",
       "hero-badge":"Pro · room codes interoperable with the free edition",
       "hero-sub":"One room code turns two distant computers into the same LAN. On top of the free edition it adds network diagnosis, connection audit, a room library and advanced options — for troubleshooting and security testing where you need to see the whole link.",
       "cta-dl":"Download Pro","cta-free":"Free edition site",
@@ -385,7 +392,7 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
       "l2p":"<code>-H</code> / <code>-A</code> change packet headers, which the free edition does not recognize. Off by default; enable only when you do not need interoperability with the free edition.",
       "l3-t":"Pro does not track the free edition's version number","l3-p":"Pro's auto-update check is disabled, so a new free-edition release is not mistaken for a Pro upgrade; upgrade manually from this page or Releases.",
       "l4-t":"Diagnosis has its limits","l4-p":"Port probing uses TCP connect; UDP services cannot be probed. Scan speed is limited by concurrency and timeouts, and cross-subnet scans are mostly dropped by boundary devices — that is the network itself, not the client.",
-      "foot-license":"MIT License · built on n2n (GPLv3) & OpenVPN TAP driver (GPLv2)","foot-gh":"GitHub","foot-doc":"Docs","foot-free":"Free edition site"
+      "foot-license":"MIT License · built on n2n (GPLv3) & OpenVPN TAP driver (GPLv2)","foot-gh":"GitHub","foot-doc":"Docs","foot-free":"Free edition site","foot-and":"Android edition site"
     }
   };
 
@@ -516,3 +523,4 @@ python n2n_pro_manager.py --cli dns 10.240.0.1</pre>
 </script>
 </body>
 </html>
+
