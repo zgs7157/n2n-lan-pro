@@ -2,7 +2,7 @@
 ; 编译：ISCC.exe setup_pro.iss
 ; 与免费版独立：不同 AppId，可与免费版并存
 #define MyAppName "N2N LAN Pro"
-#define MyAppVersion "1.0.4"
+#define MyAppVersion "1.0.5"
 #define MyAppPublisher "n2n-lan"
 #define MyAppURL "https://zgs7157.github.io/n2n-lan-pro/"
 #define MyAppExeName "n2n_pro_manager.exe"
