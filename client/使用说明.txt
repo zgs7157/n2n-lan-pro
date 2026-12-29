@@ -1,4 +1,4 @@
-N2N LAN Pro 1.0.0（专业版）使用说明
+N2N LAN Pro 1.0.6（专业版）使用说明
 ========================================
 
 启动：双击 n2n_pro_manager.exe（或 start_pro.bat）
@@ -19,6 +19,24 @@ N2N LAN Pro 1.0.0（专业版）使用说明
   python n2n_pro_manager.py --cli route
   python n2n_pro_manager.py --cli dns 10.240.0.1
 加 --json 输出结构化结果。
+
+房间出口（让 iPhone / 别的设备借用这台电脑进房间）
+--------------------------------------------------
+iOS 没有付费开发者账号就拿不到系统级 VPN 隧道，所以让这台「已经在房间里」的电脑当出口：
+
+  1) 先让本机进房（本程序正常连接，TAP 网卡拿到 10.x 地址）
+  2) 另开一个窗口运行：
+       python room_egress.py                 # 自动用 Tailscale 的 100.x 地址，端口 10808
+       python room_egress.py --verbose       # 打印每条连接
+       python room_egress.py --user u --pass p   # 开认证
+  3) 手机装 Tailscale 并登录同一账号，确认能看到本机 100.x 地址
+  4) 手机「设置 → Wi-Fi → 当前网络 → 配置代理 → 手动」填 100.x 地址 + 10808 端口
+     （或支持 SOCKS5 的 App 里填 socks5://100.x:10808）
+  5) Safari 直接访问 http://10.x.0.x:端口 即可进房间
+
+一个端口同时说 SOCKS5 和 HTTP 代理，自动识别；只允许连 10.0.0.0/8 与 100.64.0.0/10，
+默认拒绝域名目标（房间内没有 DNS），可用 --allow-any 放开（当通用代理，谨慎）。
+只监听 Tailscale 地址，不会暴露到局域网。
 
 文件位置：
   配置  config_pro.json
