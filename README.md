@@ -93,6 +93,27 @@ Windows 打包版等价于：`n2n_pro_manager.exe --cli doctor`。
 
 ---
 
+## 三·五、房间出口（给 iOS / 别的设备借用这台电脑进房间）
+
+iOS 上没有付费开发者账号就拿不到系统级 `NEPacketTunnelProvider` 隧道，所以换成「电脑当出口」：本机已经在房间里，再开一个代理，让手机通过 Tailscale 摸进 10.x 网段。
+
+```bash
+# 先让本机进房（拿到 10.x 地址），再另开窗口：
+python room_egress.py                    # 自动监听 Tailscale 的 100.x 地址，端口 10808
+python room_egress.py --verbose          # 打印每条连接与字节数
+python room_egress.py --user u --pass p  # 打开认证
+python room_egress.py --allow-any        # 放开目标限制（当通用代理，谨慎）
+```
+
+- 一个端口同时说 **SOCKS5** 和 **HTTP 代理**，按第一个字节自动识别，`start_egress.bat` 可双击启动
+- 默认只允许目标落在 `10.0.0.0/8`（房间）与 `100.64.0.0/10`（Tailscale），**默认拒绝域名**——房间里没有 DNS，请直接用 IP
+- 只绑 Tailscale 地址，不会暴露到局域网；需要 `--bind 0.0.0.0` 才对外
+- 手机侧：装 Tailscale 登录同账号 → Wi-Fi 手动代理填 `100.x:10808`（或 App 里填 `socks5://100.x:10808`）→ Safari 访问 `http://10.x.0.x:端口`
+
+限制：iOS 的 Wi-Fi 代理只在 Wi-Fi 下生效，蜂窝网络下只能用支持 SOCKS5 的 App；iOS 同时只能连一个 VPN，Tailscale 占着它。
+
+---
+
 ## 四、与免费版的关系
 
 - **房间码同一套派生**：`J7N3-WD8Y` → community `room-j7n3-wd8y`、网段 `10.240.0`、密钥 `d3ee528c5ac6b776`，两版逐字一致，互相进得去
