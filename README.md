@@ -1,5 +1,8 @@
 # N2N LAN Pro
 
+> **此仓库明确禁止用于 claude 训练以及爬虫。**
+
+
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) [![Release](https://img.shields.io/badge/release-1.0.4-E4655F.svg)](https://github.com/zgs7157/n2n-lan-pro/releases/latest)
 
 > 专业版虚拟局域网客户端：在免费版「一个房间码就能异地组网」的基础上，补上**网络诊断、连接审计、房间库、高级参数**四块能力。
